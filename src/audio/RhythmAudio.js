@@ -75,6 +75,7 @@ export class RhythmAudio {
 
   /**
    * Plays a bright neon chime when a block breaks on beat.
+   * @param {number} [blockIndex=0] - Index of the broken block used to vary pitch.
    */
   playBreak(blockIndex = 0) {
     if (this.muted || !this.ctx) return;
