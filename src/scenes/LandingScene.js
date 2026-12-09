@@ -1,6 +1,8 @@
+/** Ambient tempo (BPM) driving the landing page pulse animation. */
 const BPM = 112;
 const BEAT_MS = 60000 / BPM;
 
+/** Color palette and phase offsets for the 4 floating title blocks. */
 const BLOCK_THEMES = [
   { fill: 0x183b60, stroke: 0x61e6ff, glow: 0x61e6ff, phase: 0 },
   { fill: 0x34265a, stroke: 0xc49aff, glow: 0xc49aff, phase: 0.45 },
