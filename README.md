@@ -96,3 +96,8 @@ Pulse_block/
 ## Browser Compatibility
 
 Pulse Blocks runs in any modern evergreen browser supporting ES Modules, WebGL/Canvas 2D, and the Web Audio API (Chrome, Edge, Firefox, and Safari).
+
+## Troubleshooting
+
+- **"Phaser failed to initialize. Please serve over HTTP."** — Ensure you are accessing the app through a local HTTP server (`http://localhost:...`) rather than opening `index.html` directly from disk (`file://`), and that your browser can load Phaser 3.87.0 from jsDelivr.
+- **No sound on load** — Browsers suspend `AudioContext` until a user gesture occurs. Clicking **START GAME** or any level button automatically unlocks audio.
