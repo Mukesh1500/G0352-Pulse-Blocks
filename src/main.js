@@ -151,35 +151,12 @@ function handleStartGame() {
 }
 
 window.addEventListener('pulseblocks:return-title', () => {
-  if (game && game.scene.isActive('Level1Scene')) {
-    game.scene.stop('Level1Scene');
-  }
-  if (game && game.scene.isActive('Level2Scene')) {
-    game.scene.stop('Level2Scene');
-  }
-  if (game && game.scene.isActive('Level3Scene')) {
-    game.scene.stop('Level3Scene');
-  }
-  if (game && game.scene.isActive('Level4Scene')) {
-    game.scene.stop('Level4Scene');
-  }
-  if (game && game.scene.isActive('Level5Scene')) {
-    game.scene.stop('Level5Scene');
-  }
-  if (game && game.scene.isActive('Level6Scene')) {
-    game.scene.stop('Level6Scene');
-  }
-  if (game && game.scene.isActive('Level7Scene')) {
-    game.scene.stop('Level7Scene');
-  }
-  if (game && game.scene.isActive('Level8Scene')) {
-    game.scene.stop('Level8Scene');
-  }
-  if (game && game.scene.isActive('Level9Scene')) {
-    game.scene.stop('Level9Scene');
-  }
-  if (game && game.scene.isActive('Level10Scene')) {
-    game.scene.stop('Level10Scene');
+  if (game) {
+    LEVEL_SCENE_KEYS.forEach((sceneKey) => {
+      if (game.scene.isActive(sceneKey)) {
+        game.scene.stop(sceneKey);
+      }
+    });
   }
   document.body.classList.remove('in-game');
   if (game) {
