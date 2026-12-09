@@ -26,3 +26,12 @@ Communication between the HTML landing page and Phaser scenes uses standard brow
 - **Browser Autoplay Policy:** `rhythmAudio.unlock()` is called on the first Start / Level button click so `AudioContext` resumes cleanly.
 - **Procedural Cues:** All sound effects (beat ticks, measure accents, block breaks, rhythm switches, pattern shifts, misses, and victory chords) are synthesized with `OscillatorNode` and `GainNode` envelopes—no external `.mp3`/`.wav` assets are needed.
 - **Mute Toggle:** `setMuted(boolean)` and `isMuted()` allow scenes to toggle audio without tearing down the context.
+
+## Scene Registration & Progression
+
+All scenes are registered in `src/main.js` in order:
+
+`[LandingScene, Level1Scene, Level2Scene, ..., Level10Scene]`
+
+- **Direct Launch:** Clicking `START GAME` launches `Level1Scene`; clicking any button in `.level-grid` launches its corresponding `LevelNScene`.
+- **Responsive Layout:** `LandingScene` observes `#blocks-slot` via `ResizeObserver` and `document.fonts.ready` to align its Phaser-rendered neon blocks with the DOM layout.
