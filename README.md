@@ -44,3 +44,20 @@ Pulse Blocks is a 2D neon rhythm-action web game built with **Phaser 3** and the
 - **Language:** Vanilla JavaScript (native ES Modules, no bundler required)
 - **Audio:** Web Audio API (`AudioContext` / procedural oscillators)
 - **Styling & Typography:** CSS3 with `Outfit` and `Plus Jakarta Sans` (Google Fonts)
+
+## Running Locally
+
+Because the project uses native ES Modules (`<script type="module">`), serve the directory over HTTP rather than opening `index.html` directly via `file://`:
+
+```bash
+# Option 1: Python 3
+python -m http.server 8080
+
+# Option 2: Node.js (npx)
+npx serve .
+
+# Option 3: VS Code
+# Right-click index.html -> "Open with Live Server"
+```
+
+Then open `http://localhost:8080` (or the port printed by your server) in a modern browser.
