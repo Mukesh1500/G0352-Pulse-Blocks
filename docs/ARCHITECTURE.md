@@ -10,3 +10,11 @@ Pulse Blocks combines a semantic HTML/CSS landing layer with a full-viewport **P
 2. **HTML/CSS Shell (`.page-shell`)**
    - Provides crisp typography (`Outfit` and `Plus Jakarta Sans`), the level-select grid, and the accessible "How To Play" modal.
    - Hidden automatically during gameplay via the `body.in-game` class.
+
+## DOM ↔ Phaser Event Bridge
+
+Communication between the HTML landing page and Phaser scenes uses standard browser `CustomEvent`s and a global hook in `src/main.js`:
+
+- **`pulseblocks:start`** — Dispatched on `window` when the user starts Level 1 or picks a level from the grid. Detail includes `{ game, nextSceneKey }`.
+- **`pulseblocks:return-title`** — Dispatched by in-game HUD buttons (`← TITLE` / `BACK TO TITLE`) to stop active level scenes, remove `body.in-game`, and restart `LandingScene`.
+- **`window.PulseBlocks`** — Exposes `{ game, onStartGame, startGame }` for external integrations or custom level launchers.
