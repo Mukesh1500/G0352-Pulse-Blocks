@@ -9,6 +9,9 @@ export class RhythmAudio {
     this.muted = false;
   }
 
+  /**
+   * Initializes and resumes the Web Audio API context on user interaction.
+   */
   unlock() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
@@ -21,10 +24,18 @@ export class RhythmAudio {
     }
   }
 
+  /**
+   * Enables or disables synthesized sound output.
+   * @param {boolean} muted - Whether audio output should be muted.
+   */
   setMuted(muted) {
     this.muted = Boolean(muted);
   }
 
+  /**
+   * Returns whether audio output is currently muted.
+   * @returns {boolean}
+   */
   isMuted() {
     return this.muted;
   }
