@@ -112,6 +112,7 @@ function closeHowToPlayModal() {
  * Entry point hook for transitioning from the landing page into gameplay.
  * Future gameplay scenes (e.g., LevelSelectScene / Level1Scene) can register
  * via `window.PulseBlocks.onStartGame` or listen for `pulseblocks:start`.
+ * @param {string} sceneKey - Phaser scene key to launch.
  */
 function startSceneByKey(sceneKey) {
   rhythmAudio.unlock();
@@ -148,6 +149,9 @@ function startSceneByKey(sceneKey) {
   }
 }
 
+/**
+ * Starts the campaign from Level 1.
+ */
 function handleStartGame() {
   startSceneByKey('Level1Scene');
 }
