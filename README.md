@@ -61,3 +61,28 @@ npx serve .
 ```
 
 Then open `http://localhost:8080` (or the port printed by your server) in a modern browser.
+
+## Project Structure
+
+```text
+Pulse_block/
+├── index.html                  # Landing UI shell, level-select grid, and How To Play modal
+├── styles.css                  # Neon theme, responsive layout, and modal styles
+├── package.json                # Project metadata and local serve scripts
+└── src/
+    ├── main.js                 # Phaser 3 initialization, DOM bindings, and scene transitions
+    ├── audio/
+    │   └── RhythmAudio.js      # Procedural Web Audio synthesizer
+    └── scenes/
+        ├── LandingScene.js     # Animated background stage & pulsing title blocks
+        ├── Level1Scene.js      # Level 1: First Pulse
+        ├── Level2Scene.js      # Level 2: Switchbeat
+        ├── Level3Scene.js      # Level 3: Beat Rush
+        ├── Level4Scene.js      # Level 4: Split Pulse
+        ├── Level5Scene.js      # Level 5: Shifting Pulse
+        ├── Level6Scene.js      # Level 6: Echo Pulse
+        ├── Level7Scene.js      # Level 7: Pulse Lock
+        ├── Level8Scene.js      # Level 8: Pulse Cascade
+        ├── Level9Scene.js      # Level 9: Pulse Relay
+        └── Level10Scene.js     # Level 10: Pulse Master
+```
