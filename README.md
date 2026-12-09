@@ -10,3 +10,18 @@ Pulse Blocks is a 2D neon rhythm-action web game built with **Phaser 3** and the
 - **Zero-Asset Web Audio Synthesizer** — Procedural beat ticks, flash accents, block-break chimes, switch cues, and completion chords generated in real time via `RhythmAudio`.
 - **Phaser 3 Neon Stage** — Responsive full-viewport canvas with pulsing neon blocks, beat rings, star particles, and reduced-motion support.
 - **Accessible Landing & Modal UI** — Keyboard-friendly "How To Play" dialog, live status announcements, and direct level-select buttons.
+
+## Levels
+
+| Level | Title | Tempo | Scene Key |
+| :---: | :--- | :---: | :--- |
+| 1 | First Pulse | 86 BPM | `Level1Scene` |
+| 2 | Switchbeat | 86 BPM | `Level2Scene` |
+| 3 | Beat Rush | 80 BPM | `Level3Scene` |
+| 4 | Split Pulse | 80 BPM | `Level4Scene` |
+| 5 | Shifting Pulse | 80 BPM | `Level5Scene` |
+| 6 | Echo Pulse | 80 BPM | `Level6Scene` |
+| 7 | Pulse Lock | 80 BPM | `Level7Scene` |
+| 8 | Pulse Cascade | 80 BPM | `Level8Scene` |
+| 9 | Pulse Relay | 80 BPM | `Level9Scene` |
+| 10 | Pulse Master | 80 BPM | `Level10Scene` |
