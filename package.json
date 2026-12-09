@@ -1,0 +1,18 @@
+{
+  "name": "pulse-blocks",
+  "version": "1.0.0",
+  "description": "Pulse Blocks — A 2D neon rhythm-action web game built with Phaser 3 and the Web Audio API.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "python -m http.server 8080"
+  },
+  "keywords": [
+    "phaser",
+    "rhythm-game",
+    "web-audio",
+    "html5-game",
+    "2d-game"
+  ]
+}
