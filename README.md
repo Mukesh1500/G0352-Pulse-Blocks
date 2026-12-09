@@ -4,6 +4,18 @@
 
 Pulse Blocks is a 2D neon rhythm-action web game built with **Phaser 3** and the **Web Audio API**. Time every strike to the synthesized beat across 10 escalating levels—one missed beat changes everything.
 
+## Table of Contents
+
+- [Features](#features)
+- [Levels](#levels)
+- [How to Play](#how-to-play)
+- [Tech Stack](#tech-stack)
+- [Running Locally](#running-locally)
+- [Project Structure](#project-structure)
+- [Documentation](#documentation)
+- [Browser Compatibility](#browser-compatibility)
+- [Troubleshooting](#troubleshooting)
+
 ## Features
 
 - **10 Handcrafted Rhythm Levels** — Progress from foundational single-pulse timing to multi-lane relays, pattern shifts, echoes, and pulse locks.
