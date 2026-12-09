@@ -86,3 +86,9 @@ Pulse_block/
         ├── Level9Scene.js      # Level 9: Pulse Relay
         └── Level10Scene.js     # Level 10: Pulse Master
 ```
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
