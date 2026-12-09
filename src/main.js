@@ -25,15 +25,17 @@ const LEVEL_SCENE_KEYS = [
 ];
 
 const startBtn = document.getElementById('start-game-btn');
-const level2Btn = document.getElementById('level-2-btn');
-const level3Btn = document.getElementById('level-3-btn');
-const level4Btn = document.getElementById('level-4-btn');
-const level5Btn = document.getElementById('level-5-btn');
-const level6Btn = document.getElementById('level-6-btn');
-const level7Btn = document.getElementById('level-7-btn');
-const level8Btn = document.getElementById('level-8-btn');
-const level9Btn = document.getElementById('level-9-btn');
-const level10Btn = document.getElementById('level-10-btn');
+const levelSelectButtons = [
+  { id: 'level-2-btn', sceneKey: 'Level2Scene' },
+  { id: 'level-3-btn', sceneKey: 'Level3Scene' },
+  { id: 'level-4-btn', sceneKey: 'Level4Scene' },
+  { id: 'level-5-btn', sceneKey: 'Level5Scene' },
+  { id: 'level-6-btn', sceneKey: 'Level6Scene' },
+  { id: 'level-7-btn', sceneKey: 'Level7Scene' },
+  { id: 'level-8-btn', sceneKey: 'Level8Scene' },
+  { id: 'level-9-btn', sceneKey: 'Level9Scene' },
+  { id: 'level-10-btn', sceneKey: 'Level10Scene' }
+];
 const howToPlayBtn = document.getElementById('how-to-play-btn');
 const modalBackdrop = document.getElementById('how-to-play-modal');
 const closeModalBtn = document.getElementById('close-modal-btn');
@@ -173,33 +175,12 @@ window.PulseBlocks = {
 };
 
 startBtn.addEventListener('click', handleStartGame);
-if (level2Btn) {
-  level2Btn.addEventListener('click', () => startSceneByKey('Level2Scene'));
-}
-if (level3Btn) {
-  level3Btn.addEventListener('click', () => startSceneByKey('Level3Scene'));
-}
-if (level4Btn) {
-  level4Btn.addEventListener('click', () => startSceneByKey('Level4Scene'));
-}
-if (level5Btn) {
-  level5Btn.addEventListener('click', () => startSceneByKey('Level5Scene'));
-}
-if (level6Btn) {
-  level6Btn.addEventListener('click', () => startSceneByKey('Level6Scene'));
-}
-if (level7Btn) {
-  level7Btn.addEventListener('click', () => startSceneByKey('Level7Scene'));
-}
-if (level8Btn) {
-  level8Btn.addEventListener('click', () => startSceneByKey('Level8Scene'));
-}
-if (level9Btn) {
-  level9Btn.addEventListener('click', () => startSceneByKey('Level9Scene'));
-}
-if (level10Btn) {
-  level10Btn.addEventListener('click', () => startSceneByKey('Level10Scene'));
-}
+levelSelectButtons.forEach(({ id, sceneKey }) => {
+  const btn = document.getElementById(id);
+  if (btn) {
+    btn.addEventListener('click', () => startSceneByKey(sceneKey));
+  }
+});
 howToPlayBtn.addEventListener('click', openHowToPlayModal);
 closeModalBtn.addEventListener('click', closeHowToPlayModal);
 gotItBtn.addEventListener('click', closeHowToPlayModal);
