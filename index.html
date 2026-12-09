@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Blocks — 2D Rhythm Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Phaser 3 animated stage (particles, violet glow, pulsing neon blocks) -->
+  <div id="phaser-stage" aria-hidden="true"></div>
+
+  <!-- Accessible, responsive landing UI layer -->
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-mark" aria-label="Pulse Blocks home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>PULSE BLOCKS</span>
+        </a>
+
+        <button
+          type="button"
+          id="how-to-play-btn"
+          class="how-to-play-btn"
+          aria-haspopup="dialog"
+          aria-controls="how-to-play-modal"
+          aria-expanded="false"
+        >
+          <span class="how-to-play-icon" aria-hidden="true">?</span>
+          <span>HOW TO PLAY</span>
+        </button>
+      </div>
+      <div class="header-divider" aria-hidden="true"></div>
+    </header>
+
+    <main id="top" class="hero">
+      <div class="hero-content">
+        <p class="tagline">FEEL THE BEAT. BREAK THE BLOCKS.</p>
+
+        <h1 class="hero-title">
+          <span>PULSE</span>
+          <span>BLOCKS</span>
+        </h1>
+
+        <!-- Layout slot tracked by Phaser to position the floating neon blocks cleanly -->
+        <div id="blocks-slot" class="blocks-slot" aria-hidden="true">
+          <!-- Static CSS fallback blocks shown only if Phaser canvas fails to initialize -->
+          <div class="fallback-blocks">
+            <span class="fallback-block block-cyan"></span>
+            <span class="fallback-block block-violet"></span>
+            <span class="fallback-block block-cyan"></span>
+            <span class="fallback-block block-pink"></span>
+          </div>
+        </div>
+
+        <p class="hero-description">
+          Time every strike to the music. One missed beat changes everything.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="start-game-btn" class="start-btn">
+            <span class="start-btn-icon" aria-hidden="true">&#9654;</span>
+            <span>START GAME</span>
+          </button>
+          <div class="level-grid" aria-label="Select level">
+            <button type="button" id="level-2-btn" class="level-select-btn">
+              LEVEL 2 · SWITCHBEAT
+            </button>
+            <button type="button" id="level-3-btn" class="level-select-btn">
+              LEVEL 3 · BEAT RUSH
+            </button>
+            <button type="button" id="level-4-btn" class="level-select-btn">
+              LEVEL 4 · SPLIT PULSE
+            </button>
+            <button type="button" id="level-5-btn" class="level-select-btn">
+              LEVEL 5 · SHIFTING PULSE
+            </button>
+            <button type="button" id="level-6-btn" class="level-select-btn">
+              LEVEL 6 · ECHO PULSE
+            </button>
+            <button type="button" id="level-7-btn" class="level-select-btn">
+              LEVEL 7 · PULSE LOCK
+            </button>
+            <button type="button" id="level-8-btn" class="level-select-btn">
+              LEVEL 8 · PULSE CASCADE
+            </button>
+            <button type="button" id="level-9-btn" class="level-select-btn">
+              LEVEL 9 · PULSE RELAY
+            </button>
+            <button type="button" id="level-10-btn" class="level-select-btn">
+              LEVEL 10 · PULSE MASTER
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-meta">10 LEVELS &middot; RHYTHM &middot; PRECISION</p>
+      <p id="launch-status" class="launch-status" role="status" aria-live="polite"></p>
+    </footer>
+  </div>
+
+  <!-- How To Play Modal -->
+  <div
+    id="how-to-play-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="how-to-play-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="how-to-play-title" class="modal-title">HOW TO PLAY</h2>
+        <button
+          type="button"
+          id="close-modal-btn"
+          class="modal-close-btn"
+          aria-label="Close How To Play dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p class="modal-intro">
+        Every block pulses to the rhythm track. Lock onto the tempo and break each
+        formation without dropping the beat.
+      </p>
+
+      <ul class="guide-list">
+        <li class="guide-item">
+          <span class="guide-badge guide-badge-cyan">01</span>
+          <div>
+            <h3>Watch the Pulse</h3>
+            <p>Each neon block swells and brightens right as its beat arrives.</p>
+          </div>
+        </li>
+        <li class="guide-item">
+          <span class="guide-badge guide-badge-violet">02</span>
+          <div>
+            <h3>Strike on Time</h3>
+            <p>Hit on the peak glow to shatter blocks and keep your combo alive.</p>
+          </div>
+        </li>
+        <li class="guide-item">
+          <span class="guide-badge guide-badge-pink">03</span>
+          <div>
+            <h3>Protect the Streak</h3>
+            <p>Clear all 10 levels with precision—one missed beat changes everything.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="modal-footer">
+        <button type="button" id="modal-got-it-btn" class="modal-action-btn">
+          GOT IT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phaser 3 Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.87.0/dist/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
