@@ -37,3 +37,10 @@ Pulse Blocks is a 2D neon rhythm-action web game built with **Phaser 3** and the
 - **Strike / Action:** `Space`, Mouse Click, or Touch Tap
 - **Close Modal:** `Escape`
 - **Return to Title:** `← TITLE` HUD button
+
+## Tech Stack
+
+- **Game Engine:** [Phaser 3.87.0](https://phaser.io/) (via jsDelivr CDN)
+- **Language:** Vanilla JavaScript (native ES Modules, no bundler required)
+- **Audio:** Web Audio API (`AudioContext` / procedural oscillators)
+- **Styling & Typography:** CSS3 with `Outfit` and `Plus Jakarta Sans` (Google Fonts)
