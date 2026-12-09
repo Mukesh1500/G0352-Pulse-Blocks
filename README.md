@@ -92,3 +92,7 @@ Pulse_block/
 - [Architecture Overview](docs/ARCHITECTURE.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
+
+## Browser Compatibility
+
+Pulse Blocks runs in any modern evergreen browser supporting ES Modules, WebGL/Canvas 2D, and the Web Audio API (Chrome, Edge, Firefox, and Safari).
