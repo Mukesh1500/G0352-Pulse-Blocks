@@ -11,6 +11,19 @@ import { Level9Scene } from './scenes/Level9Scene.js';
 import { Level10Scene } from './scenes/Level10Scene.js';
 import { rhythmAudio } from './audio/RhythmAudio.js';
 
+const LEVEL_SCENE_KEYS = [
+  'Level1Scene',
+  'Level2Scene',
+  'Level3Scene',
+  'Level4Scene',
+  'Level5Scene',
+  'Level6Scene',
+  'Level7Scene',
+  'Level8Scene',
+  'Level9Scene',
+  'Level10Scene'
+];
+
 const startBtn = document.getElementById('start-game-btn');
 const level2Btn = document.getElementById('level-2-btn');
 const level3Btn = document.getElementById('level-3-btn');
