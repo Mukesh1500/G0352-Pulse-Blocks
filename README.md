@@ -25,3 +25,15 @@ Pulse Blocks is a 2D neon rhythm-action web game built with **Phaser 3** and the
 | 8 | Pulse Cascade | 80 BPM | `Level8Scene` |
 | 9 | Pulse Relay | 80 BPM | `Level9Scene` |
 | 10 | Pulse Master | 80 BPM | `Level10Scene` |
+
+## How to Play
+
+1. **Watch the Pulse** — Each neon block swells and brightens right as its beat arrives.
+2. **Strike on Time** — Press `Space`, click, or tap on the peak glow to shatter blocks and build your streak.
+3. **Protect the Streak** — Watch out for purple echo cues (ignore them!) and tempo/pattern shifts in later levels. Clear all 10 levels before time or lives run out.
+
+### Controls
+
+- **Strike / Action:** `Space`, Mouse Click, or Touch Tap
+- **Close Modal:** `Escape`
+- **Return to Title:** `← TITLE` HUD button
